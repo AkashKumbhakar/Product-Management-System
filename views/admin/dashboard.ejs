@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!--  Sidebar -->
+  <%- include("partials/sidebar") %>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Dashboard</h1>
+    </div>
+
+    <!--  Flash -->
+    <%- include("partials/flash") %>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card">
+        <h2><%= totalProducts %></h2>
+        <p>Total Products</p>
+      </div>
+
+      <div class="card">
+        <h2><%= totalCategories %></h2>
+        <p>Total Categories</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <h3>Quick Actions</h3>
+
+      <a href="/admin/products" class="btn btn-blue">View Products</a>
+      <a href="/admin/categories" class="btn btn-blue">View Categories</a>
+      <a href="/admin/products/add" class="btn btn-green">Add Product</a>
+      <a href="/admin/categories/add" class="btn btn-green">Add Category</a>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

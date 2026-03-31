@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Category Management</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!--  Sidebar -->
+  <%- include("../partials/sidebar") %>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header" style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>Category Management</h1>
+      <a href="/admin/categories/add" class="btn btn-green"> Add Category</a>
+    </div>
+
+    <!--  Flash -->
+    <%- include("../partials/flash") %>
+
+    <!-- Table -->
+    <div class="table-container">
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+
+        <% categories.forEach(cat => { %>
+          <tr>
+            <td><%= cat.categoryName %></td>
+
+            <td>
+              <% if (cat.categoryImage) { %>
+                <img src="<%= cat.categoryImage %>" width="50" />
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+
+            <td>
+              <a href="/admin/categories/edit/<%= cat._id %>" class="btn btn-blue">Edit</a>
+              <a href="/admin/categories/delete/<%= cat._id %>" 
+                 class="btn btn-red"
+                 onclick="return confirm('Are you sure?')">
+                 Delete
+              </a>
+            </td>
+          </tr>
+        <% }) %>
+
+      </table>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

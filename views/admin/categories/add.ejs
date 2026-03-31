@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Category</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- Sidebar -->
+  <%- include("../partials/sidebar") %>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="header">
+      <h1>Add Category</h1>
+    </div>
+
+    <!-- Flash -->
+    <%- include("../partials/flash") %>
+
+    <a href="/admin/categories" class="btn btn-blue">← Back</a>
+
+    <div class="form-container">
+      <form method="POST" action="/admin/categories/add" enctype="multipart/form-data">
+        
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" name="categoryName" required />
+        </div>
+
+        <div class="form-group">
+          <label>Image</label>
+          <input type="file" name="categoryImage" />
+        </div>
+
+        <button class="btn btn-green">Save</button>
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Product</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- Sidebar -->
+  <%- include("../partials/sidebar") %>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="header">
+      <h1>Add Product</h1>
+    </div>
+
+    <!-- Back -->
+    <a href="/admin/products" class="btn btn-blue">← Back</a>
+
+    <!-- Flash -->
+    <%- include("../partials/flash") %>
+
+    <!-- Form -->
+    <div class="form-container">
+      <form method="POST" action="/admin/products/add" enctype="multipart/form-data">
+
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" name="productName" required />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" name="description" />
+        </div>
+
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" name="price" required />
+        </div>
+
+        <div class="form-group">
+        <label>Stock <br></label>
+        <select name="inStock">
+            <option value="true">In Stock</option>
+            <option value="false">Out of Stock</option>
+        </select>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select name="categoryId" required>
+            <option value="">Select Category</option>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat._id %>">
+                <%= cat.categoryName %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Product Image</label>
+          <input type="file" name="productImage" onchange="previewImage(event)" />
+          <br><br>
+          <img id="preview" width="100" style="display:none;" />
+        </div>
+
+        <button class="btn btn-green">Create Product</button>
+
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function previewImage(event) {
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(event.target.files[0]);
+  img.style.display = "block";
+}
+</script>
+
+</body>
+</html>

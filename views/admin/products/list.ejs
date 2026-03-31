@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Product Management</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- Sidebar -->
+  <%- include("../partials/sidebar") %>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header" style="display:flex; justify-content:space-between; align-items:center;">
+      <h1>Product Management</h1>
+      <a href="/admin/products/add" class="btn btn-green"> Add Product</a>
+    </div>
+
+    <!-- Flash -->
+    <%- include("../partials/flash") %>
+
+    <!-- Table -->
+    <div class="table-container">
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Image</th>
+          <th>Actions</th>
+        </tr>
+
+        <% products.forEach(product => { %>
+          <tr>
+            <td><%= product.productName %></td>
+
+            <td>₹ <%= product.price %></td>
+
+            <td>
+              <%= product.categoryId?.categoryName %>
+            </td>
+
+            <td>
+              <% if (product.productImage) { %>
+                <img src="<%= product.productImage %>" width="50" />
+              <% } else { %>
+                -
+              <% } %>
+            </td>
+
+            <td>
+              <a href="/admin/products/edit/<%= product._id %>" class="btn btn-blue">Edit</a>
+
+              <a href="/admin/products/delete/<%= product._id %>" 
+                 class="btn btn-red"
+                 onclick="return confirm('Are you sure?')">
+                 Delete
+              </a>
+            </td>
+          </tr>
+        <% }) %>
+
+      </table>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

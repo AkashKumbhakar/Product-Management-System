@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Category</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- Sidebar -->
+  <%- include("../partials/sidebar") %>
+
+  <!-- Main -->
+  <div class="main">
+
+    <!-- Header -->
+    <div class="header">
+      <h1>Edit Category</h1>
+    </div>
+
+    <!-- Back Button -->
+    <a href="/admin/categories" class="btn btn-blue">← Back to Categories</a>
+
+    <!--  Flash -->
+    <%- include("../partials/flash") %>
+
+    <!-- Form -->
+    <div class="form-container">
+
+      <form method="POST" action="/admin/categories/edit/<%= category._id %>" enctype="multipart/form-data">
+
+        <!-- Category Name -->
+        <div class="form-group">
+          <label>Category Name</label>
+          <input 
+            type="text" 
+            name="categoryName" 
+            value="<%= category.categoryName %>" 
+            required 
+          />
+        </div>
+
+        <!-- Current Image -->
+        <div class="form-group">
+          <label>Current Image</label><br>
+          <% if (category.categoryImage) { %>
+            <img src="<%= category.categoryImage %>" width="100" style="margin-top:10px; border-radius:5px;" />
+          <% } else { %>
+            <p>No image available</p>
+          <% } %>
+        </div>
+
+        <!-- Change Image -->
+        <div class="form-group">
+          <label>Change Image</label>
+          <input type="file" name="categoryImage" />
+        </div>
+
+        <!-- Submit -->
+        <button class="btn btn-green">Update Category</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Product</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+  <!-- Sidebar -->
+  <%- include("../partials/sidebar") %>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="header">
+      <h1>Edit Product</h1>
+    </div>
+
+    <!-- Back -->
+    <a href="/admin/products" class="btn btn-blue">← Back</a>
+
+    <!-- Flash -->
+    <%- include("../partials/flash") %>
+
+    <!-- Form -->
+    <div class="form-container">
+      <form method="POST" action="/admin/products/edit/<%= product._id %>" enctype="multipart/form-data">
+
+        <div class="form-group">
+          <label>Product Name</label>
+          <input type="text" name="productName" value="<%= product.productName %>" required />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" name="description" value="<%= product.description %>" />
+        </div>
+
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" name="price" value="<%= product.price %>" required />
+        </div>
+
+        <div class="form-group">
+        <label>Stock <br></label>
+        <select name="inStock">
+            <option value="true">In Stock</option>
+            <option value="false">Out of Stock</option>
+        </select>
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select name="categoryId" required>
+            <% categories.forEach(cat => { %>
+              <option value="<%= cat._id %>" 
+                <%= product.categoryId.toString() === cat._id.toString() ? "selected" : "" %>>
+                <%= cat.categoryName %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <!-- Current Image -->
+        <div class="form-group">
+          <label>Current Image</label><br>
+          <% if (product.productImage) { %>
+            <img src="<%= product.productImage %>" width="100" style="margin-top:10px;" />
+          <% } else { %>
+            <p>No image</p>
+          <% } %>
+        </div>
+
+        <!-- Change Image -->
+        <div class="form-group">
+          <label>Change Image</label>
+          <input type="file" name="productImage" onchange="previewImage(event)" />
+          <br><br>
+          <img id="preview" width="100" style="display:none;" />
+        </div>
+
+        <button class="btn btn-green">Update Product</button>
+
+      </form>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function previewImage(event) {
+  const img = document.getElementById("preview");
+  img.src = URL.createObjectURL(event.target.files[0]);
+  img.style.display = "block";
+}
+</script>
+
+</body>
+</html>

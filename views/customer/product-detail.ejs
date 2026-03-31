@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= product.productName %></title>
+
+  <style>
+    body { font-family: Arial; background: #f3f3f3; }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      padding: 40px;
+      background: white;
+      margin: 20px;
+    }
+
+    .image img {
+      width: 350px;
+      object-fit: contain;
+    }
+
+    .details {
+      flex: 1;
+    }
+
+    .price {
+      color: #b12704;
+      font-size: 24px;
+      margin: 10px 0;
+    }
+    .stock {
+    font-size: 13px;
+    margin-top: 5px;
+    font-weight: bold;
+    }
+
+    .stock.in {
+    color: green;
+    }
+
+    .stock.out {
+    color: red;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: #ffd814;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<a href="/" style="margin:20px; display:block;">← Back</a>
+
+<div class="container">
+
+  <div class="image">
+    <% if (product.productImage) { %>
+      <img src="<%= product.productImage %>" />
+    <% } %>
+  </div>
+
+  <div class="details">
+
+    <h2><%= product.productName %></h2>
+    <div class="stock  <%= product.inStock ? 'in' : 'out' %>">
+            <%= product.inStock ? 'In Stock' : 'Out of Stock' %>
+    </div>
+    <p><strong>Category:</strong> 
+      <%= product.categoryId?.categoryName %>
+    </p>
+
+    <div class="price">₹ <%= product.price %></div>
+
+    <p><%= product.description %></p>
+
+    <button class="btn">Add to Cart</button>
+
+  </div>
+
+</div>
+
+</body>
+</html>

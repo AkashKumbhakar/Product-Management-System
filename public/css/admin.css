@@ -1,0 +1,155 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+}
+
+.wrapper {
+  display: flex;
+}
+/* Cards */
+.cards {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  flex: 1;
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  text-align: center;
+}
+/* Actions */
+.actions {
+  margin-top: 30px;
+}
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #343a40;
+  color: white;
+  position: fixed;
+}
+
+.sidebar h2 {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #555;
+}
+
+.sidebar a {
+  display: block;
+  padding: 15px;
+  color: #ddd;
+  text-decoration: none;
+}
+
+.sidebar a:hover {
+  background: #495057;
+  color: #fff;
+}
+
+/* Main */
+.main {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+}
+
+.header {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Alerts */
+.alert {
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.alert-success {
+  background: #d4edda;
+  color: #155724;
+}
+
+.alert-error {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Form */
+.form-container {
+  background: white;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+  max-width: 500px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+input {
+  width: 90%;
+  padding: 8px;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-green {
+  background: #28a745;
+  color: white;
+}
+
+.btn-blue {
+  background: #007bff;
+  color: white;
+}
+
+.btn-red {
+  background: #dc3545;
+  color: white;
+}
+select {
+  width: 90%;
+  padding: 8px;
+  border-radius: 5px;
+}
+/* Table container */
+.table-container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.08);
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th, table td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left; 
+}
+
+table th {
+  background: #f1f1f1;
+}
